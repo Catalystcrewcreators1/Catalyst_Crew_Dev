@@ -1,76 +1,88 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Container } from "./Container";
-import { teamData } from "@/data/team";
-import CircularCarousel from "./CircularCarousel";
+import { teamData, TeamMember } from "@/data/team";
 
-// ─── MAIN COMPONENT ───
-export function OrgChartSection() {
-  const carouselItems = teamData.map(member => ({
-    src: member.avatar,
-    alt: member.name,
-    title: member.name,
-    subtitle: member.role,
-    objectPosition: member.objectPosition
-  }));
-
+function CrewMarqueeCard({ member }: { member: TeamMember }) {
   return (
-    <section className="py-24 sm:py-32 bg-brand-cream relative overflow-hidden border-b-3 border-brand-ink">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
-      
-      {/* Decorative Corner Elements */}
-      <div className="absolute top-8 left-8 w-24 h-24 border-l-4 border-t-4 border-brand-ink/10 rounded-tl-brutal pointer-events-none" />
-      <div className="absolute bottom-8 right-8 w-24 h-24 border-r-4 border-b-4 border-brand-ink/10 rounded-br-brutal pointer-events-none" />
+    <div className="w-[235px] sm:w-[255px] shrink-0 rounded-2xl border border-brand-ink/10 bg-brand-white shadow-[0_8px_24px_rgba(17,17,17,0.05)] hover:shadow-[0_16px_34px_rgba(17,17,17,0.09)] hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col">
+      <div className="relative h-60 w-full bg-brand-cream border-b border-brand-ink/10 overflow-hidden">
+        <Image
+          src={member.avatar}
+          alt={member.name}
+          fill
+          sizes="255px"
+          style={{ objectPosition: member.objectPosition || "center top" }}
+          className="object-cover"
+        />
+        <span className="absolute top-3 left-3 rounded-full border border-brand-ink/12 bg-brand-white/95 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-display font-bold uppercase tracking-wider text-brand-ink shadow-sm">
+          {member.level === "founder"
+            ? "Founder"
+            : member.level === "co-founder"
+            ? "Co-Founder"
+            : "Core Crew"}
+        </span>
+      </div>
+      <div className="p-4 flex-1 flex flex-col justify-between">
+        <div>
+          <h3 className="font-display text-base font-extrabold text-brand-ink leading-snug">
+            {member.name}
+          </h3>
+          <p className="text-xs font-sans text-brand-neutral mt-0.5 line-clamp-1">
+            {member.role}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Minimal pure-CSS infinite marquee showcase for Catalyst Crew leadership & core team.
+ */
+export function OrgChartSection() {
+  return (
+    <section className="py-20 sm:py-24 bg-brand-cream relative overflow-hidden border-b border-brand-ink/10">
+      <Container className="relative z-10">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center rounded-full border border-brand-ink/12 bg-brand-white px-4 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-brand-red mb-4 shadow-sm">
+            Flat Leadership
+          </div>
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-brand-ink tracking-tight">
+            The <span className="text-brand-red">Crew</span>
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-brand-neutral max-w-xl mx-auto font-sans leading-relaxed">
+            Built by student engineers, designers, and organizers who ship first.
+          </p>
+        </div>
+      </Container>
+
+      {/* Lightweight Infinite Marquee (pauses on hover) */}
+      <div className="relative z-10 w-full overflow-hidden py-3">
+        <div className="flex items-stretch gap-5 sm:gap-6 px-4 animate-marquee-slow w-max">
+          {[...teamData, ...teamData].map((member, index) => (
+            <CrewMarqueeCard key={`${member.name}-${index}`} member={member} />
+          ))}
+        </div>
+      </div>
 
       <Container className="relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 rounded-brutal border-2 border-brand-ink bg-brand-yellow px-4 py-1.5 text-xs font-display font-bold uppercase tracking-wider shadow-brutal-sm mb-6 transform -rotate-1">
-            Organizational Hierarchy
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-brand-ink/12 bg-brand-white px-4 py-2 text-xs font-display font-bold uppercase tracking-wider text-brand-ink shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            {teamData.length} Core Builders
           </div>
-          <h2 className="font-display text-4xl sm:text-5xl md:text-7xl font-extrabold text-brand-ink tracking-tight uppercase">
-            The <span className="text-white bg-brand-red px-3 inline-block border-3 border-brand-ink transform rotate-1">Crew</span>
-          </h2>
-          <p className="mt-4 text-base text-brand-neutral max-w-2xl mx-auto font-sans leading-relaxed">
-            Our organizational structure is flat by design — every voice matters, every contribution counts. Here&apos;s who makes Catalyst Crew tick.
-          </p>
-        </motion.div>
-
-        {/* ─── TEAM CAROUSEL ─── */}
-        <div style={{ width: '100%', height: '650px', position: 'relative' }}>
-          <CircularCarousel
-            items={carouselItems}
-            preset="cylinder"
-            intro="rise"
-            cardWidth={300}
-            aspectRatio={0.75}
-            speed={14}
-            captions
-          />
+          <Link
+            href="/crew"
+            className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-brand-ink hover:text-brand-red transition-colors"
+          >
+            Meet the full team <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
-
-        {/* Bottom Decoration */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="mt-20 text-center"
-        >
-          <div className="inline-flex items-center gap-2 rounded-brutal border-2 border-brand-ink bg-brand-white px-5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-brand-ink shadow-brutal-sm">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            10 Members Strong & Growing
-          </div>
-        </motion.div>
       </Container>
     </section>
   );

@@ -20,7 +20,7 @@ const testimonials = [
     image: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
-    content: "The level of cloud architecture solutions these students build during the 24-hour hackathons is insane. Catalyst Crew is setting a new benchmark for AWS Student Builders in India.",
+    content: "The level of cloud architecture solutions these students build during Catalyst Crew hackathons is insane. Catalyst Crew is setting a new benchmark for AWS Student Builders in India.",
     author: "Aryan Sharma",
     role: "AWS Student Ambassador",
     image: "https://randomuser.me/api/portraits/men/44.jpg",
@@ -50,7 +50,7 @@ const testimonials = [
     image: "https://randomuser.me/api/portraits/women/24.jpg",
   },
   {
-    content: "Sponsoring their flagship hackathon gave us direct access to 500+ top tier developers. The ROI for our dev-tools platform was absolutely incredible.",
+    content: "Sponsoring their flagship hackathon gave us direct access to 571+ builders across 165 colleges. The ROI for our dev-tools platform was absolutely incredible.",
     author: "Sneha Rao",
     role: "DevRel Manager",
     image: "https://randomuser.me/api/portraits/women/62.jpg",
@@ -72,7 +72,7 @@ const testimonials = [
 export const TestimonialSlider = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
-  
+
   // Custom state for intersection since framer-motion useInView can sometimes be buggy with horizontal overflow
   const [isVisible, setIsVisible] = useState(false);
 
@@ -106,20 +106,20 @@ export const TestimonialSlider = () => {
     <section className="py-24 bg-brand-white overflow-hidden" ref={sectionRef}>
       <Container>
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 rounded-brutal border-2 border-brand-ink bg-brand-yellow px-4 py-1.5 text-xs font-display font-bold uppercase tracking-wider shadow-brutal-sm mb-5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-brand-ink/12 bg-brand-cream px-4 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-brand-red mb-4">
             Community Love
           </div>
-          <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-brand-ink tracking-tight">
-            What Builders Are <span className="bg-brand-red text-white px-2 inline-block border-2 border-brand-ink -rotate-1">Saying</span>
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-brand-ink tracking-tight">
+            What Builders Are <span className="text-brand-red">Saying</span>
           </h2>
-          <p className="mt-4 text-lg text-brand-neutral max-w-2xl mx-auto font-sans">
+          <p className="mt-3 text-base text-brand-neutral max-w-2xl mx-auto font-sans">
             Hear from developers, founders, and recruiters who have experienced the Catalyst Crew ecosystem firsthand.
           </p>
         </div>
       </Container>
-      
+
       <div className="relative w-full mt-12 pb-20 overflow-hidden" ref={carouselRef}>
-        <motion.div 
+        <motion.div
           ref={innerRef}
           drag="x"
           dragConstraints={dragConstraints}
@@ -130,7 +130,7 @@ export const TestimonialSlider = () => {
           {testimonials.map((testimonial, i) => {
             const rotation = rotations[i % rotations.length];
             const theme = cardThemes[i % cardThemes.length];
-            
+
             return (
               <motion.div
                 key={i}
@@ -151,11 +151,11 @@ export const TestimonialSlider = () => {
                 <p className="text-[17px] sm:text-[19px] leading-[1.4] font-medium tracking-tight mb-8 relative z-10 font-sans">
                   {testimonial.content}
                 </p>
-                
+
                 <div className="flex items-center gap-4 mt-auto relative z-10 pt-4">
                   <div className="relative h-12 w-12 rounded-full overflow-hidden shrink-0 border border-white/20">
-                    <Image 
-                      src={testimonial.image} 
+                    <Image
+                      src={testimonial.image}
                       alt={testimonial.author}
                       fill
                       sizes="48px"

@@ -12,6 +12,7 @@ import {
   Shield, Lock, FileText, ExternalLink
 } from "lucide-react";
 import BranchedMenu from "../ui/BranchedMenu";
+import { ParticleBrandText } from "../ui/ParticleBrandText";
 
 export function Footer() {
   const router = useRouter();
@@ -197,8 +198,13 @@ export function Footer() {
 
         </div>
 
+        {/* Interactive Scatter Particle Brand Mark */}
+        <div className="mt-12 pt-8 border-t-2 border-brand-cream/15">
+          <ParticleBrandText primaryText="CATALYST" accentText="CREW" />
+        </div>
+
         {/* Bottom Bar */}
-        <div className="mt-14 pt-8 border-t-2 border-brand-cream/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-display font-bold uppercase tracking-wider text-brand-cream/60">
+        <div className="mt-4 pt-6 border-t-2 border-brand-cream/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-display font-bold uppercase tracking-wider text-brand-cream/60">
           <p>© {new Date().getFullYear()} Catalyst Crew. All rights reserved.</p>
           <p className="flex items-center gap-2">
             <span>Learn</span>

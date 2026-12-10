@@ -10,6 +10,8 @@
   --color-neutral: #6F6A63;
   --color-light: #E8E2D8;
   --color-red: #D83A35;
+  --accent: #D83A35;
+  --img-tone: native; /* native | duotone */
 }
 
 @layer base {
@@ -103,4 +105,65 @@
 .brutal-card:active {
   transform: translate(1px, 1px);
   box-shadow: 2px 2px 0px 0px #111111;
+}
+
+/* Catalyst Hack 2026 image tone, edge masks & HUD polish */
+.ch-grade-duotone {
+  filter: grayscale(0.9) contrast(1.12) brightness(0.92);
+}
+
+.ch-grade-native {
+  filter: saturate(0.96) contrast(1.03) brightness(0.98);
+}
+
+.ch-mask-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.ch-mask-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
+}
+
+@keyframes ch-red-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.ch-red-sweep {
+  animation: ch-red-sweep 8s ease-in-out infinite;
+}
+
+@keyframes ch-float-idle {
+  0%, 100% {
+    transform: translate3d(0, -6px, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+.ch-float-idle {
+  animation: ch-float-idle 6s ease-in-out infinite;
+}
+
+.ch-float-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-red-sweep,
+  .ch-float-idle,
+  .animate-marquee-slow {
+    animation: none !important;
+  }
 }

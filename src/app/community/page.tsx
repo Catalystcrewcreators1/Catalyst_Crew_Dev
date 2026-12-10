@@ -27,7 +27,7 @@ export default function CommunityPage() {
   const perks = [
     {
       title: "Active Developer Network",
-      desc: "Instant access to thousands of student builders, systems engineers, and designers across 40+ engineering universities.",
+      desc: "Instant access to thousands of student builders, systems engineers, and designers across 165+ colleges and 96 cities nationwide.",
       icon: Users2,
     },
     {

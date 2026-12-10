@@ -21,15 +21,15 @@ function PartnerCard({ partner }: { partner: PartnerItem }) {
       href={partner.url}
       target={partner.url.startsWith("http") ? "_blank" : undefined}
       rel={partner.url.startsWith("http") ? "noopener noreferrer" : undefined}
-      className="group/card relative flex flex-col justify-between w-[280px] sm:w-[300px] shrink-0 rounded-brutal border-3 border-brand-ink bg-brand-white p-6 shadow-brutal brutal-card overflow-hidden"
+      className="group/card relative flex flex-col justify-between w-[270px] sm:w-[290px] shrink-0 rounded-2xl border border-brand-ink/10 bg-brand-white p-6 shadow-[0_8px_24px_rgba(17,17,17,0.05)] hover:shadow-[0_16px_36px_rgba(17,17,17,0.09)] hover:-translate-y-1 transition-all duration-200 overflow-hidden"
     >
       <div className="flex flex-col h-full justify-between">
         {/* Top Row: Category Pill + Arrow */}
         <div className="flex items-center justify-between">
-          <span className="rounded-brutal bg-brand-yellow border-2 border-brand-ink px-2.5 py-0.5 text-[9px] font-display font-bold tracking-widest text-brand-ink uppercase">
+          <span className="rounded-full bg-brand-cream border border-brand-ink/10 px-3 py-0.5 text-[10px] font-display font-bold tracking-wider text-brand-ink uppercase">
             {partner.category}
           </span>
-          <div className="flex h-8 w-8 items-center justify-center rounded-brutal border-2 border-brand-ink bg-brand-cream text-brand-ink group-hover/card:bg-brand-red group-hover/card:text-white transition-all duration-200">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-brand-ink/10 bg-brand-cream/70 text-brand-ink group-hover/card:bg-brand-red group-hover/card:text-white group-hover/card:border-brand-red transition-all duration-200">
             <ArrowUpRight className="h-4 w-4" />
           </div>
         </div>
@@ -40,8 +40,8 @@ function PartnerCard({ partner }: { partner: PartnerItem }) {
         </div>
 
         {/* Bottom: Micro description */}
-        <div className="pt-3 border-t-2 border-brand-ink/15">
-          <p className="text-[12px] font-sans text-brand-ink/60 leading-relaxed line-clamp-2">
+        <div className="pt-3 border-t border-brand-ink/10">
+          <p className="text-[12px] font-sans text-brand-neutral leading-relaxed line-clamp-2">
             {partner.tagline}
           </p>
         </div>
@@ -107,23 +107,54 @@ export function PartnerLogoCloud() {
         </div>
       ),
     },
+    {
+      name: "Unstop",
+      category: "PLATFORM",
+      tagline: "Official registration & competition platform partner.",
+      url: "https://unstop.com",
+      logo: (
+        <div className="relative h-16 w-32 transition-all duration-300">
+          <Image src="/unstopp.jpeg" alt="Unstop" fill sizes="128px" className="object-contain object-left" />
+        </div>
+      ),
+    },
+    {
+      name: "Enginow",
+      category: "TECH PARTNER",
+      tagline: "Empowering engineering learners and student builders.",
+      url: "#",
+      logo: (
+        <div className="relative h-16 w-32 transition-all duration-300">
+          <Image src="/Enginow.png" alt="Enginow" fill sizes="128px" className="object-contain object-left" />
+        </div>
+      ),
+    },
+    {
+      name: "Shekun JP",
+      category: "COMMUNITY",
+      tagline: "Official community ecosystem partner for Catalyst Hack 2026.",
+      url: "#",
+      logo: (
+        <div className="relative h-16 w-32 transition-all duration-300">
+          <Image src="/Shekunjp.jpeg" alt="Shekun JP" fill sizes="128px" className="object-contain object-left" />
+        </div>
+      ),
+    },
   ];
 
   return (
-    <section className="relative bg-brand-white border-b-3 border-brand-ink py-16 sm:py-20 overflow-hidden">
-      <div className="absolute inset-0 bg-grid-pattern pointer-events-none opacity-30" />
-
+    <section className="relative bg-brand-white border-b border-brand-ink/10 py-16 sm:py-20 overflow-hidden">
       <Container className="relative z-10">
         {/* Header */}
-        <div className="flex flex-col items-center text-center space-y-4 mb-12">
-          <div className="inline-flex items-center gap-2 rounded-brutal border-2 border-brand-ink bg-brand-peach px-4 py-1.5 text-xs font-display font-bold tracking-wider uppercase shadow-brutal-sm">
-            ✦ Stronger Together
+        <div className="flex flex-col items-center text-center space-y-3 mb-10">
+          <div className="inline-flex items-center gap-2 rounded-full border border-brand-ink/12 bg-brand-cream px-4 py-1 text-[11px] font-display font-bold tracking-wider uppercase text-brand-red">
+            Stronger Together
           </div>
-          <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-brand-ink tracking-tight">
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-brand-ink tracking-tight">
             Supported By
           </h2>
-          <p className="text-base text-brand-ink/60 max-w-lg mx-auto font-sans">
-            Building a more open, inclusive future with our sponsors.
+          <p className="text-sm sm:text-base text-brand-neutral max-w-lg mx-auto font-sans">
+            Building a more open, inclusive ecosystem with our community &amp; tech partners.
           </p>
         </div>
 

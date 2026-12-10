@@ -162,10 +162,16 @@ export function HeroEventCarousel({ events }: HeroEventCarouselProps) {
                   </>
                 ) : (
                   <div className="absolute top-2 right-2 flex items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/80 backdrop-blur-md border border-emerald-500/50 px-2.5 py-0.5 text-[9px] font-mono uppercase tracking-wider text-emerald-300 font-bold shadow-lg">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
-                      LIVE NOW
-                    </span>
+                    {currentEvent.status === "live" ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/80 backdrop-blur-md border border-emerald-500/50 px-2.5 py-0.5 text-[9px] font-mono uppercase tracking-wider text-emerald-300 font-bold shadow-lg">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
+                        LIVE NOW
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-ink/85 backdrop-blur-md border border-amber-400/50 px-2.5 py-0.5 text-[9px] font-mono uppercase tracking-wider text-amber-300 font-bold shadow-lg">
+                        571+ BUILDERS • 199 TEAMS
+                      </span>
+                    )}
                   </div>
                 )}
               </div>
@@ -178,7 +184,7 @@ export function HeroEventCarousel({ events }: HeroEventCarouselProps) {
                   </Link>
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-brand-ink/75 line-clamp-2 leading-relaxed font-sans">
-                  {currentEvent.tagline}
+                  {currentEvent.heroSubline || currentEvent.tagline}
                 </p>
               </div>
 
@@ -190,7 +196,7 @@ export function HeroEventCarousel({ events }: HeroEventCarouselProps) {
                 </div>
                 <div className="flex items-center gap-2 rounded-brutal bg-brand-cream border-2 border-brand-ink px-3 py-2 shadow-brutal-sm">
                   <MapPin className="h-3.5 w-3.5 text-brand-red shrink-0" />
-                  <span className="truncate">{currentEvent.mode} • {currentEvent.location}</span>
+                  <span className="truncate">{currentEvent.mode} • {currentEvent.teamSize}</span>
                 </div>
               </div>
 
@@ -202,7 +208,10 @@ export function HeroEventCarousel({ events }: HeroEventCarouselProps) {
                   rel="noopener noreferrer"
                   className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-brutal border-2 border-brand-ink bg-brand-red text-white font-display text-xs font-bold uppercase tracking-wider py-3 px-4 shadow-brutal transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
                 >
-                  <span>REGISTER ON UNSTOP</span>
+                  <span>
+                    {currentEvent.registrationLabel ||
+                      (currentEvent.status === "ended" ? "VIEW ON UNSTOP" : "REGISTER ON UNSTOP")}
+                  </span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
 
@@ -210,7 +219,7 @@ export function HeroEventCarousel({ events }: HeroEventCarouselProps) {
                   href={`/events/${currentEvent.slug}`}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-brutal border-2 border-brand-ink bg-brand-white text-brand-ink font-display text-xs font-bold uppercase tracking-wider py-3 px-4 shadow-brutal transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-brand-yellow"
                 >
-                  <span>FULL DETAILS</span>
+                  <span>{currentEvent.status === "ended" ? "STATS & REPORT" : "FULL DETAILS"}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>

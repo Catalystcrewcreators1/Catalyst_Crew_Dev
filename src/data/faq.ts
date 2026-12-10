@@ -42,6 +42,18 @@ export const faqData: FAQItem[] = [
       "Absolutely! We run dedicated beginner tracks, organize pre-hackathon scaffolding workshops, and provide hands-on mentors to help you make your very first git commits and deployment.",
   },
   {
+    category: "Events & Hackathons",
+    question: "What was Catalyst Hack 2026 and what were the team rules?",
+    answer:
+      "Catalyst Hack 2026 was our flagship pan-India online hackathon (in collaboration with Posterwa, AWS SBG PSIT, and institutional host PSIT Kanpur NAAC A+), drawing 571+ participants across 199 teams, 165 colleges, 96 cities, and 18 states/UTs. Teams of 2 to 5 members (including inter-college squads) competed across 10 innovation tracks for a ₹20,000 cash prize pool.",
+  },
+  {
+    category: "Events & Hackathons",
+    question: "How do solo builders find teammates for Catalyst Crew hackathons?",
+    answer:
+      "Solo builders can use our dedicated Team-Finder form and WhatsApp squad channels to match with teammates based on tech stack, interests, and project ideas—supporting cross-college, cross-branch, and cross-year teams.",
+  },
+  {
     category: "Partners & Sponsors",
     question: "How can companies partner with Catalyst Crew?",
     answer:

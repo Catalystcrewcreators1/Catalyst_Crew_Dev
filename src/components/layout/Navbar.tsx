@@ -63,10 +63,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-200 border-b-3 border-brand-ink",
+        "sticky top-0 z-50 w-full transition-all duration-200 border-b border-brand-ink/10",
         scrolled
-          ? "bg-brand-cream/95 backdrop-blur-sm py-2.5 shadow-[0_4px_0_0_rgba(26,26,26,0.08)]"
-          : "bg-brand-cream py-3.5"
+          ? "bg-brand-cream/95 backdrop-blur-md py-2.5 shadow-[0_4px_20px_rgba(17,17,17,0.05)]"
+          : "bg-brand-white/95 backdrop-blur-sm py-3.5"
       )}
     >
       <Container>
@@ -98,10 +98,10 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   className={cn(
-                    "px-4 py-2 text-xs uppercase tracking-wider font-display font-bold rounded-brutal transition-all duration-150",
+                    "px-3.5 py-1.5 text-xs tracking-wide font-display font-bold rounded-xl transition-all duration-150",
                     isActive
-                      ? "bg-brand-yellow text-brand-ink border-2 border-brand-ink shadow-brutal-sm"
-                      : "text-brand-ink hover:bg-brand-yellow/40 border-2 border-transparent hover:border-brand-ink"
+                      ? "bg-brand-ink text-white shadow-sm"
+                      : "text-brand-ink/75 hover:text-brand-ink hover:bg-brand-cream"
                   )}
                 >
                   {link.name}
@@ -115,10 +115,10 @@ export function Navbar() {
                 onClick={() => setMoreDropdownOpen(!moreDropdownOpen)}
                 onBlur={() => setTimeout(() => setMoreDropdownOpen(false), 200)}
                 className={cn(
-                  "flex items-center gap-1 px-4 py-2 text-xs uppercase tracking-wider font-display font-bold rounded-brutal transition-all duration-150 border-2",
+                  "flex items-center gap-1 px-3.5 py-1.5 text-xs tracking-wide font-display font-bold rounded-xl transition-all duration-150",
                   moreDropdownOpen
-                    ? "bg-brand-yellow text-brand-ink border-brand-ink shadow-brutal-sm"
-                    : "text-brand-ink border-transparent hover:bg-brand-yellow/40 hover:border-brand-ink"
+                    ? "bg-brand-ink text-white"
+                    : "text-brand-ink/75 hover:text-brand-ink hover:bg-brand-cream"
                 )}
               >
                 More
@@ -131,7 +131,7 @@ export function Navbar() {
               </button>
 
               {moreDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-72 origin-top-right rounded-brutal border-3 border-brand-ink bg-brand-cream p-2 shadow-brutal-lg">
+                <div className="absolute right-0 mt-2 w-72 origin-top-right rounded-2xl border border-brand-ink/12 bg-brand-white p-2 shadow-[0_18px_40px_rgba(17,17,17,0.12)]">
                   <div className="grid gap-1">
                     {moreLinks.map((item) => (
                       <Link
@@ -162,21 +162,20 @@ export function Navbar() {
           <div className="hidden sm:flex items-center gap-3">
             <Link
               href="/events"
-              className="hidden md:inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-display font-bold text-brand-ink hover:text-brand-red px-3 py-2 transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 text-xs tracking-wide font-display font-bold text-brand-ink/75 hover:text-brand-red px-3 py-2 transition-colors"
             >
               <Flame className="h-3.5 w-3.5 text-brand-red" />
               Live Quests
             </Link>
-            <Button
+            <a
               href="https://chat.whatsapp.com/JMueST1O52NEmwY7Xji92l"
-              isExternal
-              variant="primary"
-              size="sm"
-              className="gap-2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-brand-red px-4 py-2.5 text-xs font-display font-bold tracking-wide text-white shadow-[0_6px_16px_rgba(216,58,53,0.28)] hover:bg-[#c5322d] transition-all"
             >
-              JOIN WHATSAPP
+              Join WhatsApp
               <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}

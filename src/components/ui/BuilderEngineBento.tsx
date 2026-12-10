@@ -206,7 +206,7 @@ export function BuilderEngineBento() {
                 Instant Peer Squads
               </h3>
               <p className="mt-2 text-xs sm:text-sm text-brand-neutral leading-relaxed">
-                Never compete solo. Our matching algorithm connects frontend designers, systems hackers, and AI researchers across 40+ engineering universities.
+                Never compete solo. Our matching algorithm connects frontend designers, systems hackers, and AI researchers across 165+ colleges and 96 cities.
               </p>
 
               {/* Tag Pills */}

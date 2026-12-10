@@ -34,7 +34,7 @@ export default function EventsPage() {
     { id: "all", label: "All Quests" },
     { id: "live", label: "Live Now" },
     { id: "upcoming", label: "Upcoming" },
-    { id: "ended", label: "Archived" },
+    { id: "ended", label: "Completed" },
   ];
 
   return (
@@ -69,11 +69,10 @@ export default function EventsPage() {
                 <button
                   key={status.id}
                   onClick={() => setSelectedStatus(status.id)}
-                  className={`px-3.5 py-1.5 rounded-brutal text-xs font-display font-medium uppercase tracking-wider transition-colors shrink-0 ${
-                    selectedStatus === status.id
-                      ? "bg-brand-ink text-white"
-                      : "bg-brand-white border-3 border-brand-ink text-brand-neutral hover:text-brand-ink"
-                  }`}
+                  className={`px-3.5 py-1.5 rounded-brutal text-xs font-display font-medium uppercase tracking-wider transition-colors shrink-0 ${selectedStatus === status.id
+                    ? "bg-brand-ink text-white"
+                    : "bg-brand-white border-3 border-brand-ink text-brand-neutral hover:text-brand-ink"
+                    }`}
                 >
                   {status.label}
                 </button>

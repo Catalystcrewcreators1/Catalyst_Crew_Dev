@@ -55,10 +55,16 @@ export function EventCard({ event, featured = false }: EventCardProps) {
           </>
         ) : (
           <div className="absolute top-2 right-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/80 backdrop-blur-md border border-emerald-500/50 px-2.5 py-0.5 text-[9px] font-mono uppercase tracking-wider text-emerald-300 font-bold shadow-lg">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
-              LIVE
-            </span>
+            {event.status === "live" ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/80 backdrop-blur-md border border-emerald-500/50 px-2.5 py-0.5 text-[9px] font-mono uppercase tracking-wider text-emerald-300 font-bold shadow-lg">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
+                LIVE
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-ink/85 backdrop-blur-md border border-amber-400/50 px-2.5 py-0.5 text-[9px] font-mono uppercase tracking-wider text-amber-300 font-bold shadow-lg">
+                571+ BUILDERS • WRAP-UP
+              </span>
+            )}
           </div>
         )}
       </div>
@@ -88,9 +94,30 @@ export function EventCard({ event, featured = false }: EventCardProps) {
               <span className="truncate">{event.teamSize} • {event.eligibility}</span>
             </div>
           </div>
+
+          {event.impactStats && (
+            <div className="mt-3 grid grid-cols-4 gap-1.5 rounded-brutal border border-brand-ink/15 bg-brand-cream/50 p-2 text-center">
+              <div>
+                <div className="font-display text-sm font-black text-brand-ink">571+</div>
+                <div className="text-[9px] font-mono uppercase text-brand-neutral">Builders</div>
+              </div>
+              <div>
+                <div className="font-display text-sm font-black text-brand-ink">199</div>
+                <div className="text-[9px] font-mono uppercase text-brand-neutral">Teams</div>
+              </div>
+              <div>
+                <div className="font-display text-sm font-black text-brand-ink">165</div>
+                <div className="text-[9px] font-mono uppercase text-brand-neutral">Colleges</div>
+              </div>
+              <div>
+                <div className="font-display text-sm font-black text-brand-red">₹20K</div>
+                <div className="text-[9px] font-mono uppercase text-brand-neutral">Prize Pool</div>
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Action Row */}
+          {/* Action Row */}
         <div className="flex items-center gap-2 pt-2 border-t border-brand-light/60">
           <Button
             href={`/events/${event.slug}`}
@@ -98,7 +125,7 @@ export function EventCard({ event, featured = false }: EventCardProps) {
             size="sm"
             className="flex-1 justify-center gap-1.5"
           >
-            Details
+            {event.status === "ended" ? "Impact & Details" : "Details"}
             <ArrowRight className="h-3.5 w-3.5" />
           </Button>
 
@@ -111,13 +138,21 @@ export function EventCard({ event, featured = false }: EventCardProps) {
               className="gap-1 px-3"
               title="Join & Register"
             >
-              <span>Register</span>
+              <span>{event.registrationLabel || "Register"}</span>
               <ExternalLink className="h-3 w-3" />
             </Button>
           ) : (
-            <span className="text-[11px] font-mono text-brand-neutral/60 px-2 uppercase">
-              Archived
-            </span>
+            <Button
+              href={event.registrationUrl}
+              isExternal
+              variant="outline"
+              size="sm"
+              className="gap-1 px-3"
+              title="View on Unstop"
+            >
+              <span>Unstop</span>
+              <ExternalLink className="h-3 w-3" />
+            </Button>
           )}
         </div>
       </div>

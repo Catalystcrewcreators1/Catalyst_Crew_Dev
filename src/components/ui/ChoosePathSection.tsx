@@ -1,124 +1,109 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
+import { ArrowRight, Code, Trophy, Briefcase } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import { Code, Trophy, Briefcase, ArrowRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+
+const paths = [
+  {
+    role: "Builder",
+    subtitle: "Learn. Code. Ship.",
+    desc: "Master modern engineering stacks, build real systems, and collaborate on open-source software.",
+    ctaText: "Join Community",
+    ctaHref: "/community",
+    icon: Code,
+    badge: "Learn & Build",
+    illustration: "/images/catalyst-hack-2026/r1-idea-spark-960.webp",
+    aspectClass: "aspect-[16/10]",
+  },
+  {
+    role: "Competitor",
+    subtitle: "Hackathons & Bounties.",
+    desc: "Pressure-test architecture in 24-hour build sprints, ship live demos, and compete for real prize pools.",
+    ctaText: "Explore Quests",
+    ctaHref: "/events",
+    icon: Trophy,
+    badge: "Compete & Win",
+    illustration: "/catalyst-hack-offline.png",
+    aspectClass: "aspect-[16/10]",
+  },
+  {
+    role: "Partner",
+    subtitle: "Sponsor & Hire Talent.",
+    desc: "Reach 571+ active builders across 165+ colleges with custom hackathon tracks and product challenges.",
+    ctaText: "Partner With Us",
+    ctaHref: "/partners",
+    icon: Briefcase,
+    badge: "Sponsor & Hire",
+    illustration: "/images/catalyst-hack-2026/india-network-960.webp",
+    aspectClass: "aspect-[16/10]",
+  },
+];
 
 export function ChoosePathSection() {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
-  const paths = [
-    {
-      role: "BUILDER",
-      subtitle: "Learn. Code. Ship.",
-      desc: "For hands-on developers who want to master cutting-edge stacks, build non-trivial systems, and ship open-source software.",
-      ctaText: "Join Community",
-      ctaHref: "/community",
-      icon: Code,
-      badge: "LEARN & BUILD",
-    },
-    {
-      role: "COMPETITOR",
-      subtitle: "Hackathons. Challenges. Bounties.",
-      desc: "For relentless hackers ready to pressure-test architecture in 48-hour build sprints, win bounties, and get recognized.",
-      ctaText: "Explore Quests",
-      ctaHref: "/events",
-      icon: Trophy,
-      badge: "COMPETE & WIN",
-    },
-    {
-      role: "PARTNER",
-      subtitle: "Build with the next generation.",
-      desc: "For startups, dev-tool brands, and tech companies seeking high-agency developer adoption, hackathon tracks, and hiring funnels.",
-      ctaText: "Partner With Us",
-      ctaHref: "/partners",
-      icon: Briefcase,
-      badge: "HIRE & SPONSOR",
-    },
-  ];
-
   return (
-    <section className="relative py-24 bg-brand-cream border-b border-brand-light/80 overflow-hidden">
-      {/* Decorative Background Elements */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-1/2 h-[400px] bg-gradient-to-b from-brand-red/5 to-transparent opacity-50 blur-[80px]" />
-        <div className="absolute inset-0 bg-grid-pattern opacity-40 mix-blend-multiply" />
-      </div>
-
+    <section className="relative py-20 sm:py-24 bg-brand-cream border-b border-brand-ink/10 overflow-hidden">
       <Container className="relative z-10">
-        <SectionHeader
-          eyebrow="YOUR STARTING POINT"
-          title="Choose Your Path"
-          description="Whether you're looking to ship code, win hackathons, or tap into student developer talent, Catalyst Crew has a dedicated track for you."
-        />
+        <div className="max-w-2xl mb-12">
+          <span className="inline-flex items-center rounded-full border border-brand-ink/12 bg-brand-white px-3.5 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-brand-red shadow-sm">
+            Your Starting Point
+          </span>
+          <h2 className="mt-4 font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-brand-ink">
+            Choose Your Path
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-brand-neutral font-sans leading-relaxed">
+            Whether you are shipping code, competing offline, or partnering with emerging student talent, pick the lane built for you.
+          </p>
+        </div>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {paths.map((path, idx) => {
-            const isActive = hoveredIndex === idx || (hoveredIndex === null && idx === 0);
-            
-            return (
-              <motion.div
-                key={path.role}
-                onMouseEnter={() => setHoveredIndex(idx)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                className={`relative flex flex-col justify-between rounded-brutal border-3 p-8 sm:p-10 transition-all duration-300 brutal-card ${
-                  isActive 
-                    ? "border-brand-ink bg-brand-white shadow-brutal scale-[1.02] z-20" 
-                    : "border-brand-ink bg-brand-cream/50 shadow-none scale-100 z-10 hover:bg-brand-white hover:shadow-brutal hover:scale-[1.02]"
-                }`}
-                layout
-              >
-
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-8">
-                    <div className={`flex h-14 w-14 items-center justify-center rounded-brutal border-2 border-brand-ink transition-colors duration-300 ${
-                      isActive ? "bg-brand-yellow text-brand-ink shadow-brutal-sm" : "bg-brand-white text-brand-ink"
-                    }`}>
-                      <path.icon className={`h-6 w-6 transition-transform duration-300 ${isActive ? "scale-110" : "scale-100"}`} />
-                    </div>
-                    <span className={`px-3 py-1.5 rounded-brutal border-2 border-brand-ink text-[10px] font-display font-bold uppercase tracking-wider transition-colors duration-300 ${
-                      isActive ? "bg-brand-red text-white" : "bg-brand-white text-brand-ink"
-                    }`}>
-                      {path.badge}
-                    </span>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {paths.map((path) => (
+            <div
+              key={path.role}
+              className="group flex flex-col justify-between rounded-2xl border border-brand-ink/10 bg-brand-white p-5 sm:p-6 shadow-[0_10px_30px_rgba(17,17,17,0.05)] hover:shadow-[0_18px_40px_rgba(17,17,17,0.1)] hover:-translate-y-1 transition-all duration-200"
+            >
+              <div>
+                {/* Crisp native-color graphical illustration */}
+                <div className="relative rounded-xl overflow-hidden bg-brand-cream/70 border border-brand-ink/8 mb-5">
+                  <div className={`relative w-full ${path.aspectClass} overflow-hidden`}>
+                    <img
+                      src={path.illustration}
+                      alt={path.role}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
                   </div>
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-brand-white/95 backdrop-blur-sm border border-brand-ink/10 px-3 py-1 text-[10px] font-display font-bold uppercase tracking-wider text-brand-ink shadow-sm">
+                    <path.icon className="h-3 w-3 text-brand-red" />
+                    {path.badge}
+                  </span>
+                </div>
 
-                  <h3 className={`font-display text-3xl font-extrabold tracking-tight transition-colors duration-300 ${
-                    isActive ? "text-brand-ink" : "text-brand-ink/80"
-                  }`}>
+                <div className="px-1">
+                  <h3 className="font-display text-2xl font-extrabold tracking-tight text-brand-ink">
                     {path.role}
                   </h3>
-                  <div className={`text-[11px] font-mono font-bold uppercase tracking-widest mt-2 transition-colors duration-300 ${
-                    isActive ? "text-brand-red" : "text-brand-red/70"
-                  }`}>
+                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-red mt-1">
                     {path.subtitle}
                   </div>
-                  <p className="mt-4 text-sm text-brand-ink/90 leading-relaxed font-sans">
+                  <p className="mt-3 text-sm text-brand-neutral leading-relaxed font-sans">
                     {path.desc}
                   </p>
                 </div>
+              </div>
 
-                <div className="mt-10 pt-6 border-t-2 border-brand-ink/10 relative z-10">
-                  <Link
-                    href={path.ctaHref}
-                    className={`group flex items-center justify-between w-full rounded-brutal border-2 border-brand-ink px-5 py-4 transition-all duration-300 font-display text-sm font-bold tracking-wide uppercase ${
-                      isActive 
-                        ? "bg-brand-ink text-white shadow-brutal-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none" 
-                        : "bg-brand-white text-brand-ink hover:bg-brand-yellow"
-                    }`}
-                  >
-                    <span>{path.ctaText}</span>
-                    <ArrowRight className={`h-4 w-4 transition-transform duration-300 ${isActive ? "group-hover:translate-x-1" : "group-hover:translate-x-1"}`} />
-                  </Link>
-                </div>
-              </motion.div>
-            );
-          })}
+              <div className="mt-6 pt-4 border-t border-brand-ink/10 px-1">
+                <Link
+                  href={path.ctaHref}
+                  className="inline-flex items-center justify-between w-full rounded-xl bg-brand-cream hover:bg-brand-ink text-brand-ink hover:text-white px-4 py-3 text-xs font-display font-bold tracking-wide uppercase transition-colors"
+                >
+                  <span>{path.ctaText}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
       </Container>
     </section>

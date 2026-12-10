@@ -1,0 +1,30 @@
+# Catalyst Crew
+
+> A premier developer community for builders, learners and innovators. Learn • Build • Collaborate • Innovate.
+
+Catalyst Crew is an authentic developer community focused on building and shipping real projects, competing in hackathons, solving real-world problems and collaborating with innovators.
+
+## Pages
+
+- [Home](https://www.catalystxcrew.in/): Main landing page with community overview, featured events, projects and team.
+- [About](https://www.catalystxcrew.in/about): Our mission, story and values.
+- [Events](https://www.catalystxcrew.in/events): Upcoming and past hackathons, workshops and community events.
+- [Catalyst Hack 2026](https://www.catalystxcrew.in/events/catalyst-hack-2026): Our flagship online hackathon with up to ₹20,000 in cash prizes.
+- [Community](https://www.catalystxcrew.in/community): Join our developer community and connect with builders.
+- [Showcase](https://www.catalystxcrew.in/showcase): Projects built by community members.
+- [Blog](https://www.catalystxcrew.in/blog): Technical articles, tutorials and community stories.
+- [Crew](https://www.catalystxcrew.in/crew): Meet the team behind Catalyst Crew.
+- [Partners](https://www.catalystxcrew.in/partners): Our ecosystem partners and sponsors.
+- [Opportunities](https://www.catalystxcrew.in/opportunities): Jobs, fellowships and internships for developers.
+- [Resources](https://www.catalystxcrew.in/resources): Developer tools, guides and learning resources.
+- [FAQ](https://www.catalystxcrew.in/faq): Frequently asked questions.
+- [Contact](https://www.catalystxcrew.in/contact): Get in touch with us.
+- [Team Matchmaking](https://www.catalystxcrew.in/matchmaking): Find teammates for hackathons.
+
+## Key Information
+
+- **Founded**: 2026
+- **Focus**: Developer community, hackathons, open source, AI agents, Rust
+- **Flagship Event**: Catalyst Hack 2026 (Online)
+- **Website**: https://www.catalystxcrew.in
+- **GitHub**: https://github.com/Catalystcrewcreators1
