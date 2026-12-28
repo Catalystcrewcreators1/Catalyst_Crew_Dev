@@ -18,6 +18,7 @@ import { CommunityGalleryBento } from "@/components/ui/CommunityGalleryBento";
 import { OrgChartSection } from "@/components/ui/OrgChartSection";
 import { ImplosionCTA } from "@/components/ui/ImplosionCTA";
 import { MinimalHero } from "@/components/ui/MinimalHero";
+import { AarambhSpotlight } from "@/components/ui/AarambhSpotlight";
 import { eventsData } from "@/data/events";
 import { projectsData } from "@/data/projects";
 import {
@@ -60,6 +61,9 @@ export default function HomePage() {
     <div className="flex flex-col">
       {/* MINIMAL LIGHT STUDIO HERO */}
       <MinimalHero />
+
+      {/* UPCOMING FLAGSHIP EVENT SPOTLIGHT — AARAMBH 2027 */}
+      <AarambhSpotlight />
 
       {/* MINIMAL PARTNER LOGO STRIP */}
       <PartnerLogoCloud />
