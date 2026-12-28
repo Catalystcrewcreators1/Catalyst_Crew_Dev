@@ -53,7 +53,7 @@ export function ChoosePathSection() {
             Choose Your Path
           </h2>
           <p className="mt-3 text-sm sm:text-base text-brand-neutral font-sans leading-relaxed">
-            Whether you are shipping code, competing offline, or partnering with emerging student talent, pick the lane built for you.
+            Whether you are shipping code, competing online in 24-hour sprints, or partnering with emerging student talent, pick the lane built for you.
           </p>
         </div>
 

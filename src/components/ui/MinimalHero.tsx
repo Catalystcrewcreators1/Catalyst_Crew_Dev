@@ -22,10 +22,10 @@ export function MinimalHero() {
           target: 20000,
           prefix: "₹",
           indianFormat: true,
-          label: "Kanpur Prize Pool",
+          label: "Prize Pool",
           tone: "text-brand-red",
         },
-        { key: "s3", target: 24, suffix: " hrs", label: "Single Offline Stage", tone: "text-brand-ink" },
+        { key: "s3", target: 24, suffix: " hrs", label: "Single Online Stage", tone: "text-brand-ink" },
         { key: "s4", target: 50, suffix: "+", label: "Targeted Colleges", tone: "text-brand-red" },
       ]
     : [
@@ -73,9 +73,9 @@ export function MinimalHero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <span>{sprintMode ? "KANPUR MODE ON:" : "NEXT UP:"}</span>
+            <span>{sprintMode ? "ONLINE MODE ON:" : "NEXT UP:"}</span>
             <span className="text-brand-red">
-              {sprintMode ? "10–12 FEB 2027 • 3 LIVE PROBLEMS" : "आrambh ’27 • KANPUR"}
+              {sprintMode ? "10–12 FEB 2027 • 3 LIVE PROBLEMS" : "आrambh ’27 • ONLINE"}
             </span>
             <ArrowRight className="h-3.5 w-3.5 text-brand-neutral" />
           </Link>

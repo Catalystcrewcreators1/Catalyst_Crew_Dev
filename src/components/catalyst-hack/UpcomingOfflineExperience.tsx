@@ -39,11 +39,11 @@ interface UpcomingOfflineExperienceProps {
 }
 
 const MANIFESTO_WORDS =
-  "On event day in Kanpur, three problem statements unlock live. Pick one, build and deploy in 24 hours, craft your deck on-site, and demo your working product.".split(
+  "On event day, three problem statements unlock live. Pick one, build and deploy in 24 hours, craft your deck, and demo your working product.".split(
     " "
   );
 
-const ACCENT_WORDS = new Set(["kanpur,", "three", "24", "hours,", "working", "product."]);
+const ACCENT_WORDS = new Set(["three", "24", "hours,", "working", "product."]);
 
 function ManifestoWord({
   word,
@@ -106,7 +106,7 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
 
   // Typewriter for final Implosion CTA
   useEffect(() => {
-    const full = "> return aarambh.kanpur(2027);";
+    const full = "> return aarambh.online(2027);";
     let i = 0;
     let timer: ReturnType<typeof setTimeout>;
     const tick = () => {
@@ -186,7 +186,7 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
             <div className="flex items-center gap-2 text-xs font-mono text-brand-neutral">
               <span>{event.organizer}</span>
               <span>•</span>
-              <span className="font-bold text-brand-red">KANPUR • 10–12 FEB 2027</span>
+              <span className="font-bold text-brand-red">ONLINE • 10–12 FEB 2027</span>
             </div>
           </div>
         </Container>
@@ -207,7 +207,7 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
-                <span className="text-brand-yellow">KANPUR OFFLINE</span>
+                <span className="text-brand-yellow">FULLY ONLINE</span>
                 <span className="text-white/30">•</span>
                 <span className="text-emerald-400">REG OPENS 15 DEC 2026</span>
               </div>
@@ -256,7 +256,7 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-brutal border border-white/15 bg-brand-soft px-3 py-1.5">
                   <MapPin className="h-3.5 w-3.5 text-brand-red" />
-                  Kanpur (Venue TBD)
+                  Online (Unstop & Discord)
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-brutal border border-white/15 bg-brand-soft px-3 py-1.5">
                   <Trophy className="h-3.5 w-3.5 text-brand-yellow" />
@@ -276,16 +276,16 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
                   </div>
                   <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-brutal border-2 border-brand-ink bg-brand-white text-[10px] font-display font-bold tracking-widest uppercase">
                     <Flame className="h-3 w-3 text-brand-red" />
-                    <span>AARAMBH // KANPUR</span>
+                    <span>AARAMBH // ONLINE</span>
                   </div>
-                  <span className="font-mono text-[10px] font-bold">24H_OFFLINE</span>
+                  <span className="font-mono text-[10px] font-bold">24H_ONLINE</span>
                 </div>
 
                 <div className="p-4 sm:p-5 bg-brand-cream space-y-3">
                   <div className="relative aspect-[16/9] w-full overflow-hidden rounded-brutal border-2 border-brand-ink bg-brand-ink">
                     <img
                       src={event.image}
-                      alt="Illustration of student builders collaborating at आRAMBH offline hackathon in Kanpur"
+                      alt="Illustration of student builders collaborating at आRAMBH online hackathon"
                       className="h-full w-full object-cover"
                     />
                   </div>
@@ -382,7 +382,7 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
               </h2>
             </div>
             <p className="text-sm text-brand-neutral max-w-sm border-l-4 border-brand-ink pl-4">
-              Never shared in advance. Revealed simultaneously on event day in Kanpur.
+              Never shared in advance. Revealed simultaneously on event day.
             </p>
           </div>
 
@@ -499,13 +499,13 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
             })}
           </div>
 
-          {/* On-Site PPT + Mandatory Deliverables Bento */}
+          {/* Live PPT + Mandatory Deliverables Bento */}
           <div className="stagger-grid grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="stagger-item lg:col-span-7 rounded-brutal border-3 border-brand-ink bg-brand-cream p-6 sm:p-7 shadow-brutal space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-xl font-extrabold text-brand-ink flex items-center gap-2">
                   <Layers className="h-5 w-5 text-brand-red" />
-                  6-Slide Pitch Deck (Built On-Site)
+                  6-Slide Pitch Deck (Built During Sprint)
                 </h3>
                 <span className="rounded-brutal border-2 border-brand-ink bg-brand-yellow px-2.5 py-0.5 font-mono text-[10px] font-bold">
                   6 SLIDES
@@ -840,7 +840,7 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
           />
 
           <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight">
-            Ready for Kanpur?
+            Ready for आRAMBH?
           </h2>
 
           <p className="text-sm sm:text-base text-brand-light/70 max-w-lg mx-auto">

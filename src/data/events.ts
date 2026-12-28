@@ -167,14 +167,14 @@ export const eventsData: Event[] = [
     title: "आRAMBH",
     tagline: "Early Winter Mornings in Uttar Pradesh • IDEATE • BUILD • IMPACT",
     status: "upcoming",
-    statusLabel: "UPCOMING • 10–12 FEB 2027 • KANPUR",
+    statusLabel: "UPCOMING • 10–12 FEB 2027 • ONLINE",
     category: "Hackathon",
     date: "10–12 Feb 2027",
-    time: "24-Hour Offline Sprint • Reg Opens 15 Dec 2026",
-    mode: "In-Person",
-    location: "Kanpur, Uttar Pradesh (Venue TBD)",
+    time: "24-Hour Online Sprint • Reg Opens 15 Dec 2026",
+    mode: "Online",
+    location: "Online (Unstop & Discord)",
     organizer: "Catalyst Crew Dev Community",
-    eligibility: "College students, engineering, BCA & CS developers, designers & AI/ML learners across Kanpur & Uttar Pradesh",
+    eligibility: "College students, engineering, BCA & CS developers, designers & AI/ML learners across India",
     teamSize: "300+ Teams Target (1,200+ Builders)",
     prize: "Up to ₹20,000 Prize Pool",
     registrationUrl: "https://chat.whatsapp.com/JMueST1O52NEmwY7Xji92l",
@@ -184,16 +184,16 @@ export const eventsData: Event[] = [
     image: "/catalyst-hack-offline.png",
     heroSubline: "Early Winter Mornings in Uttar Pradesh — 24 Hours. 300+ Teams. 3 Live Problems.",
     shortBlurb:
-      "आRAMBH moves Catalyst Crew's flagship hackathon offline to Kanpur on 10–12 February 2027. On event day, teams receive three problem statements, pick one, build and deploy a live product within 24 hours, prepare their PPT in the same window, and demo live to the jury.",
+      "आRAMBH is Catalyst Crew's fully online flagship hackathon on 10–12 February 2027. On event day, teams receive three problem statements, pick one, build and deploy a live product within 24 hours, prepare their PPT in the same window, and demo live to the jury.",
     description:
-      "आRAMBH is Catalyst Crew's offline flagship hackathon in Kanpur (10–12 February 2027), built around the theme 'Early Winter Mornings in Uttar Pradesh'. Designed as a single continuous 24-hour offline build + pitch marathon via Unstop, teams of builders, designers, and AI/ML learners turn event-day problem statements into live, deployed products.",
+      "आRAMBH is Catalyst Crew's fully online flagship hackathon (10–12 February 2027), built around the theme 'Early Winter Mornings in Uttar Pradesh'. Designed as a single continuous 24-hour online build + pitch marathon via Unstop, teams of builders, designers, and AI/ML learners turn event-day problem statements into live, deployed products.",
     about:
-      "On event day, organizers reveal three official problem statements—never shared in advance (including partner-proposed tracks from Title / Powered By partners). Teams select one, design, build, and deploy a judge-accessible product within the 24-hour window, craft their PPT on-site, navigate organizer checkpoints and surprise constraints, and pitch + demo live.",
+      "On event day, organizers reveal three official problem statements—never shared in advance (including partner-proposed tracks from Title / Powered By partners). Teams select one, design, build, and deploy a judge-accessible product within the 24-hour window, craft their PPT during the sprint, navigate organizer checkpoints and surprise constraints, and pitch + demo live.",
     organizerAbout:
       "Catalyst Crew Dev Community is a student-driven developer community founded by Arpit Bajpai, Ashwin Jauhary, Samriddhi Bansal, and Aviral Mishra—making hands-on building the default way students learn through real problems, real deadlines, and real deployments.",
     whyParticipate: [
-      "300+ teams & 1,200+ participants targeted across 50+ colleges in Kanpur & Uttar Pradesh.",
-      "24-hour continuous offline build sprint—no advance online PPT elimination round.",
+      "300+ teams & 1,200+ participants targeted across 50+ colleges nationwide.",
+      "24-hour continuous online build sprint—no advance PPT elimination round.",
       "Three mystery problem statements revealed live on event day (choose 1 and ship).",
       "Up to ₹20,000 prize pool (subject to final confirmation) + stage & community recognition.",
       "Transparent 100-mark merit rubric evaluated independently by judges & mentors.",
@@ -247,13 +247,13 @@ export const eventsData: Event[] = [
       { label: "Registrations Open", date: "15 Dec 2026" },
       { label: "Partner Decision By", date: "5 Jan 2027" },
       { label: "Partner Assets Due", date: "10 Jan 2027" },
-      { label: "Event Dates (Kanpur)", date: "10–12 Feb 2027" },
+      { label: "Event Dates (Online)", date: "10–12 Feb 2027" },
       { label: "Post-Event Report", date: "Within 7 Days" },
     ],
     themes: [
       {
         title: "Problem Statement 01",
-        description: "Revealed exclusively on event day in Kanpur. Teams scope an MVP and ship live within 24 hours.",
+        description: "Revealed exclusively on event day. Teams scope an MVP and ship live within 24 hours.",
         focusAreas: ["Event-Day Reveal", "24h Build"],
       },
       {
@@ -317,22 +317,22 @@ export const eventsData: Event[] = [
       {
         title: "Three Official Statements Revealed on Event Day",
         description: "Statements are never shared in advance. Every team selects one of the three and ships within 24 hours.",
-        tags: ["Mystery Prompts", "Choose 1 of 3", "Kanpur Offline"],
+        tags: ["Mystery Prompts", "Choose 1 of 3", "Fully Online"],
       },
     ],
     timeline: [
       {
         phase: "Registrations Open on Unstop",
         date: "15 December 2026",
-        description: "Official Unstop registration opens for college teams across Kanpur, Uttar Pradesh, and beyond.",
+        description: "Official Unstop registration opens for college teams across India.",
       },
       {
         phase: "Check-In, Opening & Problem Reveal",
         date: "10–12 Feb 2027 • Kickoff",
-        description: "Venue check-in in Kanpur, rules briefing, and live reveal of all three mystery problem statements.",
+        description: "Online check-in, rules briefing, and live reveal of all three mystery problem statements.",
       },
       {
-        phase: "24-Hour Build, Checkpoints & On-Site PPT",
+        phase: "24-Hour Build, Checkpoints & Live PPT",
         date: "Continuous 24-Hour Window",
         description: "Teams build and deploy a live solution, navigate organiser checkpoints/constraints, and prepare their PPT.",
       },
@@ -344,11 +344,11 @@ export const eventsData: Event[] = [
     ],
     rounds: [
       {
-        name: "Single Continuous 24-Hour Offline Hackathon",
+        name: "Single Continuous 24-Hour Online Hackathon",
         duration: "10–12 Feb 2027 (24 Hours)",
         fee: "TBD",
         description:
-          "No advance screening round. Choose 1 of 3 event-day problem statements, build and deploy a working product in 24 hours, prepare your PPT on-site, and demo live to the jury.",
+          "No advance screening round. Choose 1 of 3 event-day problem statements, build and deploy a working product in 24 hours, prepare your PPT during the sprint, and demo live to the jury.",
       },
     ],
     prizesBreakdown: [
@@ -412,7 +412,7 @@ export const eventsData: Event[] = [
       "Innovation",
     ],
     rules: [
-      "Registrations open 15 December 2026 via Unstop; event takes place 10–12 February 2027 in Kanpur (exact venue TBD).",
+      "Registrations open 15 December 2026 via Unstop; event takes place fully online on 10–12 February 2027.",
       "One participant may belong to only one team unless organizers explicitly approve an exception.",
       "No team changes after the registration deadline without written organizer approval.",
       "Teams must select exactly one of the three problem statements revealed on event day.",
@@ -432,17 +432,17 @@ export const eventsData: Event[] = [
       {
         question: "When and where is आRAMBH happening?",
         answer:
-          "आRAMBH runs 10–12 February 2027 as a 24-hour offline hackathon in Kanpur, Uttar Pradesh (exact venue TBD). Registrations open 15 December 2026 via Unstop.",
+          "आRAMBH runs 10–12 February 2027 as a 24-hour fully online hackathon via Unstop & Discord. Registrations open 15 December 2026 via Unstop.",
       },
       {
-        question: "Is there an online PPT screening round before Kanpur?",
+        question: "Is there an advance PPT screening round?",
         answer:
-          "No. आRAMBH is a single continuous offline build + pitch hackathon. Three problem statements are revealed live on event day—there is no advance screening round.",
+          "No. आRAMBH is a single continuous 24-hour online build + pitch hackathon. Three problem statements are revealed live on event day—there is no advance screening round.",
       },
       {
         question: "How big is आRAMBH expected to be?",
         answer:
-          "We are targeting 300+ teams and 1,200+ student participants across 50+ colleges in Kanpur and Uttar Pradesh, building on Catalyst Crew's Unstop track record.",
+          "We are targeting 300+ teams and 1,200+ student participants across 50+ colleges nationwide, building on Catalyst Crew's Unstop track record.",
       },
       {
         question: "What must teams deliver within the 24-hour window?",
