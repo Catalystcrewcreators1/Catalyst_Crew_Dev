@@ -25,7 +25,7 @@ const paths = [
     ctaHref: "/events",
     icon: Trophy,
     badge: "Compete & Win",
-    illustration: "/catalyst-hack-offline.png",
+    illustration: "/aarambh-2027-poster.jpg",
     aspectClass: "aspect-[16/10]",
   },
   {

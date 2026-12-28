@@ -280,11 +280,11 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
                 </div>
 
                 <div className="p-4 sm:p-5 bg-brand-cream space-y-3">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-brutal border-2 border-brand-ink bg-brand-ink">
+                  <div className="relative aspect-[3/4] max-h-[440px] mx-auto w-full overflow-hidden rounded-brutal border-2 border-brand-ink bg-[#F4EFE6]">
                     <img
                       src={event.image}
-                      alt="Illustration of student builders collaborating at आRAMBH online hackathon"
-                      className="h-full w-full object-cover"
+                      alt="Official आRAMBH 2027 poster — From कल्पना to Creation"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-center font-mono text-[11px]">

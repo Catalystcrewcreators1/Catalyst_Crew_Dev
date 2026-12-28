@@ -181,7 +181,7 @@ export const eventsData: Event[] = [
     registrationLabel: "Register on Unstop",
     whatsappUrl: "https://chat.whatsapp.com/JMueST1O52NEmwY7Xji92l",
     brochureUrl: "/aarambh-sponsorship-proposal.pdf",
-    image: "/catalyst-hack-offline.png",
+    image: "/aarambh-2027-poster.jpg",
     heroSubline: "From कल्पना to Creation — 100% Online • 3 Rounds • 5 Tracks • Team Size: 2–4",
     shortBlurb:
       "आRAMBH 2027 is Catalyst Crew Dev Community's national-level 100% online hackathon ('From कल्पना to Creation'). Teams of 2–4 compete across 3 stages: The Idea Arena (Free), The Unlock Chamber (Online Mentorship + Surprise Feature Unlock), and The Build Storm (24-Hour Online Finale).",
