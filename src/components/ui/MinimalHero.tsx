@@ -16,17 +16,10 @@ export function MinimalHero() {
 
   const stats = sprintMode
     ? [
-        { key: "s1", target: 300, suffix: "+", label: "Target Teams (आrambh)", tone: "text-brand-ink" },
-        {
-          key: "s2",
-          target: 20000,
-          prefix: "₹",
-          indianFormat: true,
-          label: "Prize Pool",
-          tone: "text-brand-red",
-        },
-        { key: "s3", target: 24, suffix: " hrs", label: "Single Online Stage", tone: "text-brand-ink" },
-        { key: "s4", target: 50, suffix: "+", label: "Targeted Colleges", tone: "text-brand-red" },
+        { key: "s1", target: 3, label: "Competition Rounds", tone: "text-brand-ink" },
+        { key: "s2", target: 5, label: "Official Tracks", tone: "text-brand-red" },
+        { key: "s3", target: 24, suffix: " hrs", label: "Build Storm Finale", tone: "text-brand-ink" },
+        { key: "s4", target: 100, suffix: "%", label: "Online Across India", tone: "text-brand-red" },
       ]
     : [
         { key: "c1", target: 2500, suffix: "+", label: "Active Builders", tone: "text-brand-ink" },
@@ -73,9 +66,9 @@ export function MinimalHero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <span>{sprintMode ? "ONLINE MODE ON:" : "NEXT UP:"}</span>
+            <span>{sprintMode ? "100% ONLINE:" : "NEXT UP:"}</span>
             <span className="text-brand-red">
-              {sprintMode ? "10–12 FEB 2027 • 3 LIVE PROBLEMS" : "आrambh ’27 • ONLINE"}
+              {sprintMode ? "3 ROUNDS • 5 TRACKS • TEAM 2–4" : "आrambh ’27 • FROM कल्पना TO CREATION"}
             </span>
             <ArrowRight className="h-3.5 w-3.5 text-brand-neutral" />
           </Link>

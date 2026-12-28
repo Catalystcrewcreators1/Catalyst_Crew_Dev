@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
-import Image from "next/image";
+import { motion } from "framer-motion";
 import { Container } from "./Container";
-import { SectionHeader } from "./SectionHeader";
 
 const cardThemes = [
   { bg: "bg-brand-red", text: "text-white", subText: "text-white/80" },
@@ -12,61 +10,70 @@ const cardThemes = [
   { bg: "bg-brand-white", text: "text-brand-ink", subText: "text-brand-ink/70" },
 ];
 
+const avatarPalettes = [
+  "bg-brand-yellow text-brand-ink",
+  "bg-brand-mint text-brand-ink",
+  "bg-brand-lavender text-brand-ink",
+  "bg-brand-peach text-brand-ink",
+  "bg-brand-red text-white",
+  "bg-brand-ink text-white",
+];
+
+function getInitials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
 const testimonials = [
   {
     content: "Partnering with Catalyst Crew for our merchandise and hackathon swag was incredible. The energy of these student developers is unmatched, and their community engagement is top-notch.",
     author: "Krishna",
     role: "Founder, Posterwa",
-    image: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
     content: "The level of cloud architecture solutions these students build during Catalyst Crew hackathons is insane. Catalyst Crew is setting a new benchmark for AWS Student Builders in India.",
     author: "Aryan Sharma",
     role: "AWS Student Ambassador",
-    image: "https://randomuser.me/api/portraits/men/44.jpg",
   },
   {
     content: "We hosted an esports and dev intersection event with Catalyst Crew, and the turnout was phenomenal. Finding developers who actually know how to build gaming infrastructure is rare.",
     author: "Rohan Verma",
     role: "Founder, Tribex Esports",
-    image: "https://randomuser.me/api/portraits/men/22.jpg",
   },
   {
     content: "We challenged the community to build energy-monitoring dashboards, and the MVPs they shipped in a single weekend were production-ready. Absolute rockstars.",
     author: "Vikram Singh",
     role: "CEO, Sulax Solar",
-    image: "https://randomuser.me/api/portraits/men/68.jpg",
   },
   {
     content: "I love the focus on practical building rather than just tutorials. The masterclasses are dense with information and immediately applicable.",
     author: "David Kumar",
     role: "Systems Engineer",
-    image: "https://randomuser.me/api/portraits/men/46.jpg",
   },
   {
     content: "The Catalyst Crew environment pushes you to ship code fast and efficiently. It's unlike any other dev community I've seen on campus.",
     author: "Ananya Desai",
     role: "Student Developer",
-    image: "https://randomuser.me/api/portraits/women/24.jpg",
   },
   {
     content: "Sponsoring their flagship hackathon gave us direct access to 571+ builders across 165 colleges. The ROI for our dev-tools platform was absolutely incredible.",
     author: "Sneha Rao",
     role: "DevRel Manager",
-    image: "https://randomuser.me/api/portraits/women/62.jpg",
   },
   {
     content: "I built my first real-world production app here. The mentors don't just give you the answers; they teach you how to think like an engineer.",
     author: "Priya Patel",
     role: "Software Intern",
-    image: "https://randomuser.me/api/portraits/women/36.jpg",
   },
   {
     content: "If you want to surround yourself with people who are actually building the future instead of just talking about it, this is the place to be.",
     author: "Rahul Gupta",
     role: "AI Researcher",
-    image: "https://randomuser.me/api/portraits/men/17.jpg",
-  }
+  },
 ];
 
 export const TestimonialSlider = () => {
@@ -153,15 +160,13 @@ export const TestimonialSlider = () => {
                 </p>
 
                 <div className="flex items-center gap-4 mt-auto relative z-10 pt-4">
-                  <div className="relative h-12 w-12 rounded-full overflow-hidden shrink-0 border border-white/20">
-                    <Image
-                      src={testimonial.image}
-                      alt={testimonial.author}
-                      fill
-                      sizes="48px"
-                      className="object-cover"
-                      draggable={false}
-                    />
+                  <div
+                    aria-hidden="true"
+                    className={`flex h-12 w-12 items-center justify-center rounded-full shrink-0 border-2 border-brand-ink/20 font-display text-sm font-extrabold tracking-tight shadow-sm ${
+                      avatarPalettes[i % avatarPalettes.length]
+                    }`}
+                  >
+                    {getInitials(testimonial.author)}
                   </div>
                   <div>
                     <h3 className={`font-bold font-sans text-base leading-none mb-1.5 ${theme.text}`}>

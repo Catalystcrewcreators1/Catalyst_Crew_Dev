@@ -39,11 +39,11 @@ interface UpcomingOfflineExperienceProps {
 }
 
 const MANIFESTO_WORDS =
-  "On event day, three problem statements unlock live. Pick one, build and deploy in 24 hours, craft your deck, and demo your working product.".split(
+  "From कल्पना to Creation. Present your idea in Round 1, unlock mentorship and a surprise Feature Unlock in Round 2, and build live in the 24-hour Build Storm.".split(
     " "
   );
 
-const ACCENT_WORDS = new Set(["three", "24", "hours,", "working", "product."]);
+const ACCENT_WORDS = new Set(["कल्पना", "creation.", "feature", "unlock", "24-hour", "build", "storm."]);
 
 function ManifestoWord({
   word,
@@ -186,7 +186,7 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
             <div className="flex items-center gap-2 text-xs font-mono text-brand-neutral">
               <span>{event.organizer}</span>
               <span>•</span>
-              <span className="font-bold text-brand-red">ONLINE • 10–12 FEB 2027</span>
+              <span className="font-bold text-brand-red">100% ONLINE • 10–12 FEB 2027</span>
             </div>
           </div>
         </Container>
@@ -207,9 +207,9 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
-                <span className="text-brand-yellow">FULLY ONLINE</span>
+                <span className="text-brand-yellow">100% ONLINE</span>
                 <span className="text-white/30">•</span>
-                <span className="text-emerald-400">REG OPENS 15 DEC 2026</span>
+                <span className="text-emerald-400">3 ROUNDS • TEAM 2–4</span>
               </div>
 
               <div className="space-y-4">
@@ -222,7 +222,7 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
                   className="w-full max-w-[420px] sm:max-w-[500px] h-auto object-contain select-none"
                 />
                 <div className="inline-block rounded-brutal border-3 border-brand-ink bg-brand-yellow px-3.5 py-1 font-display text-base sm:text-xl font-extrabold text-brand-ink -rotate-1 shadow-brutal-sm">
-                  Early Winter Mornings in Uttar Pradesh
+                  From कल्पना to Creation • Think. Adapt. Build.
                 </div>
               </div>
 
@@ -233,34 +233,32 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
               {/* Magnetic CTAs matching Homepage */}
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <MagneticWrapper>
-                  <Button href={event.whatsappUrl} isExternal variant="primary" size="lg" className="gap-2">
-                    <MessageCircle className="h-4 w-4" />
-                    JOIN WHATSAPP ALERTS
+                  <Button href={event.registrationUrl} isExternal variant="primary" size="lg" className="gap-2">
+                    <Flame className="h-4 w-4" />
+                    REGISTER ON UNSTOP
                   </Button>
                 </MagneticWrapper>
 
-                {event.brochureUrl && (
-                  <MagneticWrapper>
-                    <Button href={event.brochureUrl} isExternal variant="secondary" size="lg" className="gap-2">
-                      <FileDown className="h-4 w-4" />
-                      SPONSOR BROCHURE
-                    </Button>
-                  </MagneticWrapper>
-                )}
+                <MagneticWrapper>
+                  <Button href={event.whatsappUrl} isExternal variant="secondary" size="lg" className="gap-2">
+                    <MessageCircle className="h-4 w-4" />
+                    WHATSAPP UPDATES
+                  </Button>
+                </MagneticWrapper>
               </div>
 
               <div className="flex flex-wrap gap-2.5 text-xs font-mono text-brand-light/85">
                 <span className="inline-flex items-center gap-1.5 rounded-brutal border border-white/15 bg-brand-soft px-3 py-1.5">
                   <Calendar className="h-3.5 w-3.5 text-brand-red" />
-                  10–12 Feb 2027
+                  10–12 Feb 2027 (Proposed)
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-brutal border border-white/15 bg-brand-soft px-3 py-1.5">
                   <MapPin className="h-3.5 w-3.5 text-brand-red" />
-                  Online (Unstop & Discord)
+                  100% Online (Pan-India)
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-brutal border border-white/15 bg-brand-soft px-3 py-1.5">
-                  <Trophy className="h-3.5 w-3.5 text-brand-yellow" />
-                  {event.prize}
+                  <Users className="h-3.5 w-3.5 text-brand-yellow" />
+                  Team Size: 2–4
                 </span>
               </div>
             </div>
@@ -291,16 +289,16 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
                     <div className="rounded-brutal border-2 border-brand-ink bg-brand-white py-2">
-                      <div className="font-display font-black text-base">300+</div>
-                      <div className="text-[9px] uppercase text-brand-neutral">Teams Target</div>
+                      <div className="font-display font-black text-base">3 ROUNDS</div>
+                      <div className="text-[9px] uppercase text-brand-neutral">R1 Free • R2 ₹49</div>
                     </div>
                     <div className="rounded-brutal border-2 border-brand-ink bg-brand-white py-2">
-                      <div className="font-display font-black text-base text-brand-red">24 HRS</div>
-                      <div className="text-[9px] uppercase text-brand-neutral">Single Stage</div>
+                      <div className="font-display font-black text-base text-brand-red">5 TRACKS</div>
+                      <div className="text-[9px] uppercase text-brand-neutral">Pick One</div>
                     </div>
                     <div className="rounded-brutal border-2 border-brand-ink bg-brand-white py-2">
-                      <div className="font-display font-black text-base">15 DEC</div>
-                      <div className="text-[9px] uppercase text-brand-neutral">Reg Opens</div>
+                      <div className="font-display font-black text-base">24 HRS</div>
+                      <div className="text-[9px] uppercase text-brand-neutral">Build Storm</div>
                     </div>
                   </div>
                 </div>
@@ -311,10 +309,10 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
           {/* 4-Metric Scale Bar */}
           <div className="stagger-grid pt-6 border-t-2 border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { val: "300+", lbl: "Expected Teams", color: "text-white" },
-              { val: "1,200+", lbl: "Expected Builders", color: "text-brand-yellow" },
-              { val: "50+", lbl: "Colleges Targeted", color: "text-brand-red" },
-              { val: "₹20,000", lbl: "Prize Pool (Up To)", color: "text-emerald-400" },
+              { val: "100%", lbl: "Online / Pan-India", color: "text-white" },
+              { val: "2–4", lbl: "Team Size (No Solo)", color: "text-brand-yellow" },
+              { val: "FREE", lbl: "Round 1 Entry", color: "text-brand-red" },
+              { val: "24 HRS", lbl: "Round 3 Finale", color: "text-emerald-400" },
             ].map((s) => (
               <div
                 key={s.lbl}
@@ -372,21 +370,21 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-3">
               <span className="inline-block rounded-brutal border-2 border-brand-ink bg-brand-mint px-3.5 py-1 text-xs font-display font-bold uppercase tracking-wider shadow-brutal-sm -rotate-1">
-                02 // Event-Day Reveal
+                02 // Official Tracks
               </span>
               <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-brand-ink tracking-tight uppercase">
-                Three Problems.{" "}
+                Five Tracks.{" "}
                 <span className="bg-brand-red text-white px-3 border-3 border-brand-ink inline-block rotate-1">
                   Pick One.
                 </span>
               </h2>
             </div>
             <p className="text-sm text-brand-neutral max-w-sm border-l-4 border-brand-ink pl-4">
-              Never shared in advance. Revealed simultaneously on event day.
+              Select exactly one official track for Round 1 and retain it through the Build Storm finale.
             </p>
           </div>
 
-          <div className="stagger-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="stagger-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {event.themes.map((item, idx) => {
               const isActive = hoveredStatement === idx;
               return (
@@ -413,7 +411,7 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
                           isActive ? "bg-brand-red text-white" : "bg-brand-white text-brand-ink"
                         }`}
                       >
-                        PS 0{idx + 1}
+                        TRACK 0{idx + 1}
                       </span>
                     </div>
 
@@ -450,14 +448,14 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-3">
               <span className="inline-block rounded-brutal border-2 border-brand-ink bg-brand-peach px-3.5 py-1 text-xs font-display font-bold uppercase tracking-wider shadow-brutal-sm -rotate-1">
-                03 // 24-Hour Run of Show
+                03 // 3-Round Competition Journey
               </span>
               <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-brand-ink tracking-tight uppercase">
                 How It <span className="text-brand-red">Unfolds</span>
               </h2>
             </div>
             <p className="font-mono text-xs text-brand-neutral">
-              Check-in → Opening → Reveal → Build → Checkpoints → Submission → Pitch → Awards
+              Unstop Reg → Idea Arena (Free) → Unlock Chamber (₹49) → Build Storm (24h Finale)
             </p>
           </div>
 
@@ -505,10 +503,10 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-xl font-extrabold text-brand-ink flex items-center gap-2">
                   <Layers className="h-5 w-5 text-brand-red" />
-                  6-Slide Pitch Deck (Built During Sprint)
+                  Round 1 Idea Arena — 6–8 Slide Deck
                 </h3>
                 <span className="rounded-brutal border-2 border-brand-ink bg-brand-yellow px-2.5 py-0.5 font-mono text-[10px] font-bold">
-                  6 SLIDES
+                  8 SLIDES
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -844,7 +842,7 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
           </h2>
 
           <p className="text-sm sm:text-base text-brand-light/70 max-w-lg mx-auto">
-            Registrations open 15 December 2026. Join WhatsApp now to lock your squad in early.
+            From कल्पना to Creation — 100% online. Form a 2–4 member team and register on Unstop today.
           </p>
 
           <div className="flex justify-center">
@@ -854,14 +852,14 @@ export function UpcomingOfflineExperience({ event }: UpcomingOfflineExperiencePr
               className="inline-block"
             >
               <Button
-                href={event.whatsappUrl}
+                href={event.registrationUrl}
                 isExternal
                 size="lg"
                 className="group relative overflow-hidden bg-brand-red text-white px-10 py-6 text-base rounded-brutal border-3 border-brand-ink shadow-brutal-xl"
               >
                 <div className="absolute inset-0 bg-brand-ink translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
                 <span className="relative z-10 flex items-center font-display font-extrabold tracking-widest uppercase">
-                  GET LAUNCH ALERTS
+                  REGISTER ON UNSTOP
                   <ArrowRight className="ml-3 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
                 </span>
               </Button>
